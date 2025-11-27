@@ -1,0 +1,5 @@
+src/config/errors.js
+node_modules/
+dist/
+.npmrc
+.npmignore
