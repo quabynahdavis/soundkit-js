@@ -1,0 +1,32 @@
+{
+  "name": "soundkit",
+  "version": "1.0.0",
+  "description": "Sound analysis with javascript",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Testing successful\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davisdeveloper/soundkit-js.git"
+  },
+  "keywords": [
+    "audio",
+    "sound",
+    "midi",
+    "music",
+    "audio",
+    "analysis"
+  ],
+  "author": "Davisville",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/davisdeveloper/soundkit-js/issues"
+  },
+  "homepage": "https://github.com/davisdeveloper/soundkit-js#readme",
+  "imports": {
+    "#core/*": "./core/*.js",
+    "#config/*": "./config/*.js",
+    "#utils/*": "./utils/*.js"
+  }
+}
