@@ -1,5 +1,5 @@
 # .npmignore example
-src/                    # Source files (if you distribute built files)
+src/                    # Source files
 tests/                  # Test files
 test/
 __tests__/

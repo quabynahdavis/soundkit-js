@@ -1,6 +1,5 @@
 .npmignore
 rollup.config.js
-src/config/errors.js
 node_modules/
 dist/
 .npmrc

@@ -1,5 +1,5 @@
 // Base Error Class
-class SoundKitError extends Error {
+export class SoundKitError extends Error {
     constructor(message) {
         super(message);
         this.name = this.constructor.name;
@@ -8,35 +8,36 @@ class SoundKitError extends Error {
     }
 }
 
-class InvalidNoteError extends SoundKitError {
+export class InvalidNoteError extends SoundKitError {
     constructor(message, note) {
         super(`${message}: ${note}`);
         this.message = message;
         this.note = note;
     }
 }
-class InvalidOctaveError extends SoundKitError {
+
+export class InvalidOctaveError extends SoundKitError {
     constructor(message, octave) {
         super(`${message}: ${octave}`);
         this.message = message;
         this.octave = octave;
     }
 }
-class InvalidFrequencyError extends SoundKitError {
+export class InvalidFrequencyError extends SoundKitError {
     constructor(message, frequency) {
         super(`${message}: ${frequency}`);
         this.message = message;
         this.frequency = frequency;
     }
 }
-class InvalidChordError extends SoundKitError {
+export class InvalidChordError extends SoundKitError {
     constructor(message, chord) {
         super(`${message}: ${JSON.stringify(chord)}`);
         this.message = message;
         this.chord = chord;
     }
 }
-class InvalidScaleError extends SoundKitError {
+export class InvalidScaleError extends SoundKitError {
     constructor(message, scale) {
         super(`${message}: ${scale}`);
         this.message = message;

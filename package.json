@@ -1,6 +1,7 @@
 {
   "name": "soundkit",
   "version": "1.0.0",
+  "type": "module",
   "description": "Sound analysis with javascript",
   "main": "index.js",
   "scripts": {
@@ -25,8 +26,8 @@
   },
   "homepage": "https://github.com/davisdeveloper/soundkit-js#readme",
   "imports": {
-    "#core/*": "./core/*.js",
-    "#config/*": "./config/*.js",
-    "#utils/*": "./utils/*.js"
+    "#core/*": "./src/core/*.js",
+    "#config/*": "./src/config/*.js",
+    "#utils/*": "./src/utils/*.js"
   }
 }
