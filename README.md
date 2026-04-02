@@ -37,6 +37,31 @@ const cMajorScale = getScaleNotes("C", "major", 4, 2);
 console.log(cMajorScale);  // [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83]
 ```
 
+👉 **[See QUICKSTART.md for a detailed getting started guide](QUICKSTART.md)**
+
+## Examples
+
+Ready to dive in? Check out our comprehensive examples:
+
+- **[Interactive Browser Example](examples/browser.html)** - Try SoundKit in your browser with a live interface
+- **[Node.js CommonJS Example](examples/node-cjs.js)** - Command-line examples with detailed output
+- **[ES6 Module Example](examples/es6-module.js)** - Modern JavaScript patterns and classes
+- **[Bundler Integration Example](examples/bundler-integration.js)** - Webpack, Vite, and Rollup integration
+
+Run the examples:
+```bash
+# Build the library first
+npm install && npm run build
+
+# Open browser example
+open examples/browser.html
+
+# Run Node.js examples
+node examples/node-cjs.js
+```
+
+👉 **[See examples/README.md for detailed example documentation](examples/README.md)**
+
 ## Core Modules
 
 ### Notes Module

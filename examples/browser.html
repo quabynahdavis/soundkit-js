@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundKit JS - Browser Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .output {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .output-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .error {
+            color: #e74c3c;
+            background: #fff5f5;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: #27ae60;
+            background: #f0fff4;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .note {
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 SoundKit JS</h1>
+
+        <!-- Note Conversion Section -->
+        <div class="section">
+            <h2>🎼 Note Conversion</h2>
+            
+            <div class="input-group">
+                <input type="text" id="noteName" placeholder="Enter note (e.g., C4, D#5, Bb3)" value="C4">
+                <button onclick="convertNote()">Convert</button>
+            </div>
+
+            <div id="noteOutput" class="output" style="display: none;">
+                <div class="output-label">Conversion Results:</div>
+                <div id="noteResult"></div>
+            </div>
+        </div>
+
+        <!-- Chord Generation Section -->
+        <div class="section">
+            <h2>🎹 Chord Generation</h2>
+            
+            <div class="grid">
+                <div>
+                    <label for="chordRoot">Root Note:</label><br>
+                    <input type="text" id="chordRoot" placeholder="e.g., C, D, G" value="C" style="width: 100%; margin-top: 5px;">
+                </div>
+                <div>
+                    <label for="chordType">Chord Type:</label><br>
+                    <select id="chordType" style="width: 100%; margin-top: 5px;">
+                        <option>maj</option>
+                        <option>min</option>
+                        <option>maj7</option>
+                        <option>min7</option>
+                        <option>7</option>
+                        <option>dim</option>
+                        <option>aug</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <button onclick="generateChord()">Generate Chord</button>
+            </div>
+
+            <div id="chordOutput" class="output" style="display: none;">
+                <div class="output-label">Chord Notes:</div>
+                <div id="chordResult"></div>
+            </div>
+        </div>
+
+        <!-- Scale Generation Section -->
+        <div class="section">
+            <h2>🎼 Scale Generation</h2>
+            
+            <div class="grid">
+                <div>
+                    <label for="scaleRoot">Root Note:</label><br>
+                    <input type="text" id="scaleRoot" placeholder="e.g., C, D, G" value="C" style="width: 100%; margin-top: 5px;">
+                </div>
+                <div>
+                    <label for="scaleType">Scale Type:</label><br>
+                    <select id="scaleType" style="width: 100%; margin-top: 5px;">
+                        <option>major</option>
+                        <option>minor</option>
+                        <option>harmonic_minor</option>
+                        <option>pentatonic_major</option>
+                        <option>pentatonic_minor</option>
+                        <option>blues</option>
+                        <option>dorian</option>
+                        <option>phrygian</option>
+                        <option>lydian</option>
+                        <option>mixolydian</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="scaleOctaves" placeholder="Number of octaves" value="1" min="1" max="3" style="width: 120px;">
+                <button onclick="generateScale()">Generate Scale</button>
+            </div>
+
+            <div id="scaleOutput" class="output" style="display: none;">
+                <div class="output-label">Scale Notes:</div>
+                <div id="scaleResult"></div>
+            </div>
+        </div>
+
+        <!-- Validation Section -->
+        <div class="section">
+            <h2>✅ Validation</h2>
+            
+            <div class="input-group">
+                <input type="text" id="validateInput" placeholder="Enter note to validate (e.g., C4)" value="C4">
+                <button onclick="validateInput()">Validate</button>
+            </div>
+
+            <div id="validateOutput" class="output" style="display: none;">
+                <div id="validateResult"></div>
+            </div>
+        </div>
+
+        <!-- Usage Guide -->
+        <div class="section">
+            <h2>📖 Usage Guide</h2>
+            <p style="margin-bottom: 15px; color: #555;">
+                This example uses the IIFE/Browser build of SoundKit JS. You can include it in your HTML like this:
+            </p>
+            <div class="code-block">
+&lt;script src="dist/soundkit.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  // Use SoundKit.midiKey(), SoundKit.getChordNotes(), etc.
+  const midi = SoundKit.midiKey('C4');
+  console.log(midi); // 60
+&lt;/script&gt;
+            </div>
+            <p style="margin-top: 15px; color: #666; font-size: 0.9em;">
+                All functions from the library are available under the global <code style="background: #f0f0f0; padding: 2px 6px; border-radius: 3px;">SoundKit</code> object.
+            </p>
+        </div>
+    </div>
+
+    <!-- Use IIFE build for browser -->
+    <script src="dist/soundkit.js"></script>
+
+    <script>
+        function convertNote() {
+            const noteName = document.getElementById('noteName').value;
+            const outputDiv = document.getElementById('noteOutput');
+            const resultDiv = document.getElementById('noteResult');
+
+            try {
+                const midi = SoundKit.midiKey(noteName);
+                const freq = SoundKit.midiFreq(noteName);
+                const noteName2 = SoundKit.midiToNoteName(midi);
+
+                resultDiv.innerHTML = `
+                    <strong>${noteName}</strong><br>
+                    MIDI: <code>${midi}</code><br>
+                    Frequency: <code>${freq} Hz</code><br>
+                    Note Name: <code>${noteName2}</code>
+                `;
+                outputDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${error.message}</div>`;
+                outputDiv.style.display = 'block';
+            }
+        }
+
+        function generateChord() {
+            const root = document.getElementById('chordRoot').value;
+            const type = document.getElementById('chordType').value;
+            const outputDiv = document.getElementById('chordOutput');
+            const resultDiv = document.getElementById('chordResult');
+
+            try {
+                const notes = SoundKit.getChordNotes(root, type, 4);
+                const frequencies = SoundKit.getChordFrequencies(root, type, 4);
+
+                let html = `<strong>${root} ${type}</strong><br>MIDI Notes: ${notes.join(', ')}<br>Frequencies:<br>`;
+                html += '<div class="notes-grid">';
+                notes.forEach((note, idx) => {
+                    const noteName = SoundKit.midiToNoteName(note);
+                    html += `<div class="note">${noteName}<br>${frequencies[idx]} Hz</div>`;
+                });
+                html += '</div>';
+
+                resultDiv.innerHTML = html;
+                outputDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${error.message}</div>`;
+                outputDiv.style.display = 'block';
+            }
+        }
+
+        function generateScale() {
+            const root = document.getElementById('scaleRoot').value;
+            const type = document.getElementById('scaleType').value;
+            const octaves = parseInt(document.getElementById('scaleOctaves').value) || 1;
+            const outputDiv = document.getElementById('scaleOutput');
+            const resultDiv = document.getElementById('scaleResult');
+
+            try {
+                const notes = SoundKit.getScaleNotes(root, type, 4, octaves);
+                const frequencies = SoundKit.getScaleFrequencies(root, type, 4, octaves);
+
+                let html = `<strong>${root} ${type}</strong> (${octaves} octave${octaves > 1 ? 's' : ''})<br>`;
+                html += `Notes: ${notes.join(', ')}<br>`;
+                html += '<div class="notes-grid">';
+                notes.forEach((note, idx) => {
+                    const noteName = SoundKit.midiToNoteName(note);
+                    html += `<div class="note">${noteName}<br>${frequencies[idx]} Hz</div>`;
+                });
+                html += '</div>';
+
+                resultDiv.innerHTML = html;
+                outputDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${error.message}</div>`;
+                outputDiv.style.display = 'block';
+            }
+        }
+
+        function validateInput() {
+            const input = document.getElementById('validateInput').value;
+            const outputDiv = document.getElementById('validateOutput');
+            const resultDiv = document.getElementById('validateResult');
+
+            try {
+                const isValid = SoundKit.validateNoteName(input);
+                const isInRange = SoundKit.isValidMidiRange(input);
+
+                let html = `<strong>Validation Results for "${input}":</strong><br>`;
+                html += `Valid format: <strong class="${isValid ? 'success' : 'error'}">${isValid ? '✓ Yes' : '✗ No'}</strong><br>`;
+                html += `In MIDI range: <strong class="${isInRange ? 'success' : 'error'}">${isInRange ? '✓ Yes' : '✗ No'}</strong>`;
+
+                if (isValid && isInRange) {
+                    const normalized = SoundKit.normalizeNoteName(input);
+                    html += `<br>Normalized: <code>${normalized}</code>`;
+                }
+
+                resultDiv.innerHTML = html;
+                outputDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${error.message}</div>`;
+                outputDiv.style.display = 'block';
+            }
+        }
+
+        // Add Enter key support
+        document.getElementById('noteName').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') convertNote();
+        });
+
+        document.getElementById('validateInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') validateInput();
+        });
+
+        // Show initial output
+        window.addEventListener('load', () => {
+            convertNote();
+        });
+    </script>
+</body>
+</html>
