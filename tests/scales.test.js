@@ -4,6 +4,7 @@ import {
     getScaleNames,
 } from "../src/core/scales.js";
 import { InvalidScaleError, InvalidNoteError } from "../src/config/exceptions.js";
+import { describe, test,expect } from "vitest";
 
 describe("Scales", () => {
     test("getScaleNotes major", () => {

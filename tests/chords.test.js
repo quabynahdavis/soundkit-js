@@ -4,6 +4,7 @@ import {
     getChordNames,
 } from "../src/core/chords.js";
 import { InvalidChordError, InvalidNoteError } from "../src/config/exceptions.js";
+import { describe, test,expect } from "vitest";
 
 describe("Chords", () => {
     test("getChordNotes major", () => {

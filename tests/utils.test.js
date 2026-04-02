@@ -15,6 +15,8 @@ import {
 } from "../src/utils/converters.js";
 import { InvalidFrequencyError } from "../src/config/exceptions.js";
 
+import { describe, test,expect } from "vitest";
+
 describe("Validators", () => {
     test("validateNoteName", () => {
         expect(validateNoteName("C4")).toBe(true);

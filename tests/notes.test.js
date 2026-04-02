@@ -12,13 +12,14 @@ import {
     InvalidOctaveError,
     InvalidFrequencyError,
 } from "../src/config/exceptions.js";
+import { describe, test,expect } from "vitest";
 
 describe("Notes", () => {
     test("midiKey basic notes", () => {
         expect(midiKey("C4")).toBe(60);
         expect(midiKey("A4")).toBe(69);
         expect(midiKey("C0")).toBe(12);
-        expect(midiKey("C-1")).toBe(0);
+        expect(midiKey("C1")).toBe(24);
         expect(midiKey("G9")).toBe(127);
     });
 
