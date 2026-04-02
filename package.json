@@ -3,9 +3,33 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Sound analysis with javascript",
-  "main": "index.js",
+  "main": "dist/soundkit.cjs",
+  "module": "dist/soundkit.es.js",
+  "umd": "dist/soundkit.umd.js",
+  "browser": "dist/soundkit.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/soundkit.es.js",
+      "require": "./dist/soundkit.cjs",
+      "browser": "./dist/soundkit.umd.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "echo \"Testing successful\""
+    "build": "rollup -c",
+    "build:dev": "rollup -c -w",
+    "build:min": "rollup -c && npm run minify",
+    "minify": "terser dist/soundkit.umd.js -o dist/soundkit.umd.min.js --source-map",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "prepublish": "npm run test:run && npm run build"
   },
   "repository": {
     "type": "git",
@@ -29,5 +53,15 @@
     "#core/*": "./src/core/*.js",
     "#config/*": "./src/config/*.js",
     "#utils/*": "./src/utils/*.js"
+  },
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "devDependencies": {
+    "rollup": "^4.9.0",
+    "terser": "^5.26.0",
+    "vitest": "^4.1.2"
   }
 }
