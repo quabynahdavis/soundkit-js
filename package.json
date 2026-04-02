@@ -60,6 +60,9 @@
     "test": "tests"
   },
   "devDependencies": {
+    "@rollup/plugin-alias": "^6.0.0",
+    "@rollup/plugin-commonjs": "^29.0.2",
+    "@rollup/plugin-node-resolve": "^16.0.3",
     "rollup": "^4.9.0",
     "terser": "^5.26.0",
     "vitest": "^4.1.2"

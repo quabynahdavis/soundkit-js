@@ -1,8 +1,31 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
+import alias from '@rollup/plugin-alias';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const isProduction = process.env.NODE_ENV === 'production';
 
 const baseConfig = {
     input: 'index.js',
     external: [],
+    plugins: [
+        alias({
+            entries: [
+                { find: '#core', replacement: path.resolve(__dirname, 'src/core') },
+                { find: '#config', replacement: path.resolve(__dirname, 'src/config') },
+                { find: '#utils', replacement: path.resolve(__dirname, 'src/utils') },
+            ]
+        }),
+        nodeResolve({
+            extensions: ['.mjs', '.js', '.json'],
+            exportConditions: ['import', 'require', 'browser']
+        }),
+        commonjs()
+    ]
 };
 
 export default [

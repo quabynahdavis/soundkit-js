@@ -294,7 +294,7 @@
     </div>
 
     <!-- Use IIFE build for browser -->
-    <script src="dist/soundkit.js"></script>
+    <script src="../dist/soundkit.umd.js"></script>
 
     <script>
         function convertNote() {
@@ -381,7 +381,7 @@
 
             try {
                 const isValid = SoundKit.validateNoteName(input);
-                const isInRange = SoundKit.isValidMidiRange(input);
+                const isInRange = SoundKit.is_valid_midi_range(input);
 
                 let html = `<strong>Validation Results for "${input}":</strong><br>`;
                 html += `Valid format: <strong class="${isValid ? 'success' : 'error'}">${isValid ? '✓ Yes' : '✗ No'}</strong><br>`;
